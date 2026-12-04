@@ -23,7 +23,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
-import "./Workflows.css";
+import "./workflows.css";
 
 const API = "http://localhost:5000/api";
 
