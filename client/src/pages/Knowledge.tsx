@@ -23,7 +23,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import "./Knowledge.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 type KnowledgeBase = {
   _id: string;

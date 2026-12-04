@@ -16,7 +16,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import "./Monitoring.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 type MonitoringData = {
   metrics: {

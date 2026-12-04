@@ -29,7 +29,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import "./Tools.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 type RiskLevel = "LOW" | "MEDIUM" | "HIGH" | "CRITICAL";
 type ToolStatus = "ACTIVE" | "DISABLED";

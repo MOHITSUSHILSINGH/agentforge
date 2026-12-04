@@ -16,7 +16,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import "./WorkflowRun.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 type StepRun = {
   stepIndex: number;

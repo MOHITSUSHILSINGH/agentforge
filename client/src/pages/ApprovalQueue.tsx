@@ -16,7 +16,7 @@ import {
 import { useAuth } from "../auth/AuthContext";
 import "./ApprovalQueue.css";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 type PopulatedExecution = {
   _id: string;

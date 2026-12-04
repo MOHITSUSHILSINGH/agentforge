@@ -13,7 +13,7 @@ import axios from "axios";
 
 import { useAuth } from "../auth/AuthContext";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const DEFAULT_OLLAMA_MODEL = "gemma3:1b";
 
 function normalizeAgentModel(value: unknown): string {
