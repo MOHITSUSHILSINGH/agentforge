@@ -1,0 +1,324 @@
+.monitoring-page {
+  min-height: 100vh;
+  color: #f4f6fa;
+}
+
+.monitoring-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.monitoring-header h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.monitoring-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.monitoring-controls label,
+.monitoring-controls button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #10141c;
+  border: 1px solid #2a303c;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: #cbd1dc;
+}
+
+.monitoring-controls select {
+  background: transparent;
+  border: 0;
+  color: #f4f6fa;
+  outline: 0;
+}
+
+.monitoring-controls button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.monitoring-controls button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.monitoring-error {
+  padding: 13px 16px;
+  border: 1px solid #7f2934;
+  background: #2b171b;
+  color: #ffb8c0;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.monitoring-health-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.monitoring-card,
+.monitoring-panel {
+  background: #10141c;
+  border: 1px solid #202631;
+  border-radius: 14px;
+}
+
+.monitoring-card {
+  padding: 20px;
+  display: grid;
+  gap: 7px;
+}
+
+.monitoring-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #202735;
+  color: #b5bed0;
+  margin-bottom: 8px;
+}
+
+.monitoring-card-icon.success { color: #65d6a0; background: #172b21; }
+.monitoring-card-icon.danger { color: #ff7d88; background: #311a1f; }
+.monitoring-card-icon.performance { color: #8ba4ff; background: #1c2540; }
+.monitoring-card > span { color: #8f98a9; font-size: 13px; }
+.monitoring-card > strong { font-size: 28px; }
+.monitoring-card > small { color: #697283; font-size: 11px; }
+
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.monitoring-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.monitoring-panel {
+  padding: 22px;
+  min-width: 0;
+}
+
+.monitoring-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.monitoring-panel-heading h2 {
+  font-size: 18px;
+}
+
+.monitoring-panel-heading > svg {
+  color: #6f7889;
+}
+
+.monitoring-table-wrap {
+  overflow-x: auto;
+}
+
+.monitoring-table-wrap table,
+.monitoring-version-list,
+.monitoring-evaluation-list {
+  width: 100%;
+}
+
+.monitoring-table-wrap table {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.monitoring-table-wrap th {
+  text-align: left;
+  color: #697283;
+  font-weight: 600;
+  padding: 10px 8px;
+  border-bottom: 1px solid #252b36;
+}
+
+.monitoring-table-wrap td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #1f2530;
+  color: #aab2c0;
+}
+
+.monitoring-table-wrap td strong {
+  color: #eef1f6;
+}
+
+.monitoring-signal-list,
+.monitoring-version-list,
+.monitoring-evaluation-list {
+  display: grid;
+  gap: 9px;
+}
+
+.monitoring-signal-list > div,
+.monitoring-version-list > div,
+.monitoring-evaluation-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #252b36;
+  border-radius: 9px;
+  background: #0c1016;
+}
+
+.monitoring-signal-list span,
+.monitoring-version-list span,
+.monitoring-evaluation-list span {
+  color: #8f98a9;
+  font-size: 12px;
+}
+
+.monitoring-signal-list strong,
+.monitoring-version-list > div > strong,
+.monitoring-evaluation-list > div > strong {
+  font-size: 15px;
+}
+
+.monitoring-version-list span,
+.monitoring-evaluation-list > div {
+  display: grid;
+  gap: 3px;
+}
+
+.monitoring-version-list small,
+.monitoring-evaluation-list small {
+  color: #606a7a;
+}
+
+.alert-panel {
+  margin-bottom: 24px;
+}
+
+.alert-count {
+  border-radius: 999px;
+  background: #3a1d23;
+  color: #ff9ba5;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.monitoring-alert-list {
+  display: grid;
+  gap: 10px;
+}
+
+.monitoring-alert {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #303746;
+  border-radius: 11px;
+  background: #0c1016;
+}
+
+.monitoring-alert.critical { border-left: 3px solid #ff5d69; }
+.monitoring-alert.warning { border-left: 3px solid #f4b75f; }
+.monitoring-alert.info { border-left: 3px solid #6ea2ff; }
+
+.monitoring-alert-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #202735;
+}
+
+.monitoring-alert-copy > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.monitoring-alert-copy p {
+  margin: 5px 0;
+  color: #adb5c2;
+  font-size: 13px;
+}
+
+.monitoring-alert-copy small {
+  color: #666f80;
+}
+
+.status-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  border-radius: 999px;
+  padding: 3px 7px;
+}
+
+.status-badge.open { background: #3d1c21; color: #ff8f99; }
+.status-badge.acknowledged { background: #26314a; color: #9bb7ff; }
+.status-badge.resolved { background: #183225; color: #6ed5a0; }
+
+.monitoring-alert-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.monitoring-alert-actions button {
+  background: #1c2230;
+  color: #d9deea;
+  border: 1px solid #343c4b;
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.monitoring-alert-actions .resolve-button {
+  color: #ff9aa2;
+}
+
+.monitoring-alert-summary {
+  display: flex;
+  gap: 28px;
+  margin-top: 15px;
+  color: #7e8798;
+  font-size: 12px;
+}
+
+.monitoring-alert-summary strong { color: #e8ebf1; }
+.monitoring-empty { text-align: center; color: #6e7787; padding: 28px !important; }
+
+@media (max-width: 1100px) {
+  .monitoring-health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .monitoring-grid-three { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .monitoring-header { flex-direction: column; }
+  .monitoring-controls { width: 100%; }
+  .monitoring-controls label { flex: 1; }
+  .monitoring-health-grid,
+  .monitoring-grid { grid-template-columns: 1fr; }
+  .monitoring-alert { grid-template-columns: 38px 1fr; }
+  .monitoring-alert-actions { grid-column: 2; }
+}

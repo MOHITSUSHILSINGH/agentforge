@@ -1,0 +1,72 @@
+AGENTFORGE CUSTOMER SUPPORT
+REFUND POLICY
+
+1. REFUND ELIGIBILITY
+
+Customers may request a refund within 30 calendar days of the original purchase date.
+
+A refund request must include:
+- The customer or account name.
+- The order or transaction reference number.
+- The reason for the refund request.
+- Any relevant supporting information.
+
+2. REFUND CONDITIONS
+
+Refund eligibility is reviewed based on the customer's request and the applicable service or purchase terms.
+
+A refund may be approved when the request satisfies the applicable refund conditions.
+
+A refund may be declined when the request does not satisfy the applicable conditions or when required information is missing.
+
+Support staff must not promise that a refund will be approved before the request has been reviewed.
+
+3. REFUND PROCESS
+
+When a customer requests a refund:
+1. Verify the available customer and order information.
+2. Confirm the purchase or transaction details.
+3. Review the refund request against the applicable conditions.
+4. Escalate the request for approval when authorization is required.
+5. Record the decision and relevant resolution details.
+6. Inform the customer of the outcome.
+
+4. REFUND PROCESSING TIME
+
+Approved refunds are processed within 5-7 business days after approval.
+
+The refund is returned using the original payment method where supported.
+
+Actual posting time may vary depending on the payment provider or financial institution.
+
+5. NON-REFUNDABLE CASES
+
+A refund may not be available when:
+- The request is submitted outside the applicable refund period.
+- Required transaction information cannot be verified.
+- The request does not satisfy the applicable refund conditions.
+- The purchase or service terms explicitly exclude a refund.
+
+6. APPROVAL REQUIREMENT
+
+If the refund action requires human authorization, the support agent must keep the request in WAITING_APPROVAL until an authorized approver makes a decision.
+
+The support agent must never claim that a refund has been approved or completed before the required approval is granted.
+
+7. CUSTOMER RESPONSE EXAMPLE
+
+Customer: "I want a refund for my purchase."
+
+Recommended response:
+"I can help with the refund request. Please provide your order or transaction reference number and the reason for the refund. The request will be reviewed against the applicable refund conditions."
+
+8. IMPORTANT RULES
+
+- Never invent refund eligibility, approval, or processing information.
+- Never claim a refund has been approved before authorization is complete.
+- Do not invent transaction details.
+- Ask for missing information when required.
+- Use the information in this knowledge base when answering refund-policy questions.
+- If the knowledge base does not contain the information needed to answer a question, clearly state that the available knowledge does not provide that information.
+
+END OF REFUND POLICY
