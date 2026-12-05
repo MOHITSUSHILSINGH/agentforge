@@ -3229,6 +3229,15 @@ Do not invent facts that are not supported by the available context.
     }
   );
 
+  executionWorker.on("ready", () => {
+    console.log("BullMQ Redis connection is ready");
+  });
+
+  executionWorker.on("error", (error) => {
+    console.error("BullMQ Redis connection error", error.message);
+  });
+
+  console.log("Waiting for BullMQ Redis connection...");
   await executionWorker.waitUntilReady();
   if (shutdownStarted) {
     return;
