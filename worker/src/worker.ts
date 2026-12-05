@@ -3121,6 +3121,93 @@ Do not invent facts that are not supported by the available context.
     }
   );
 
+  const healthServer = createServer((req, res) => {
+    if (req.method !== "GET") {
+      res.writeHead(405, {
+        "Allow": "GET",
+        "Content-Type": "application/json",
+      });
+      res.end(JSON.stringify({ status: "method_not_allowed" }));
+      return;
+    }
+
+    if (req.url?.split("?")[0] !== "/health") {
+      res.writeHead(404, {
+        "Content-Type": "application/json",
+      });
+      res.end(JSON.stringify({ status: "not_found" }));
+      return;
+    }
+
+    res.writeHead(200, {
+      "Content-Type": "application/json",
+    });
+    res.end(
+      JSON.stringify({
+        status: "ok",
+        service: "agentforge-worker",
+      })
+    );
+  });
+
+  const port = Number(process.env.PORT) || 10000;
+
+  await worker.waitUntilReady();
+  await new Promise<void>((resolve, reject) => {
+    const onError = (error: Error) => reject(error);
+    healthServer.once("error", onError);
+    healthServer.listen(port, "0.0.0.0", () => {
+      healthServer.removeListener("error", onError);
+      resolve();
+    });
+  });
+
+  let shutdownStarted = false;
+  const shutdown = async (signal: NodeJS.Signals) => {
+    if (shutdownStarted) {
+      return;
+    }
+    shutdownStarted = true;
+    console.log(`Worker received ${signal}; shutting down.`);
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        healthServer.close((error) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve();
+          }
+        });
+      });
+    } catch (error) {
+      console.error("Failed to close worker health server:", error);
+      process.exitCode = 1;
+    }
+
+    try {
+      await worker.close();
+    } catch (error) {
+      console.error("Failed to close BullMQ worker:", error);
+      process.exitCode = 1;
+    }
+
+    try {
+      await mongoose.disconnect();
+    } catch (error) {
+      console.error("Failed to disconnect worker from MongoDB:", error);
+      process.exitCode = 1;
+    }
+  };
+
+  process.once("SIGTERM", () => {
+    void shutdown("SIGTERM");
+  });
+  process.once("SIGINT", () => {
+    void shutdown("SIGINT");
+  });
+
+  console.log(`Worker health server listening on port ${port}`);
   console.log(
     "AgentForge AI execution worker is running"
   );
@@ -3141,15 +3228,4 @@ startWorker().catch(
 
     process.exit(1);
   }
-);const healthServer = createServer((_req, res) => {
-  res.writeHead(200, {
-    "Content-Type": "text/plain",
-  });
-  res.end("AgentForge worker is healthy");
-});
-
-const port = Number(process.env.PORT) || 10000;
-
-healthServer.listen(port, "0.0.0.0", () => {
-  console.log(`Worker health server listening on port ${port}`);
-});
+);
