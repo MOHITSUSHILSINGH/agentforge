@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { Worker } from "bullmq";
+import { createServer } from "node:http";
 import mongoose from "mongoose";
 import Tool from "./models/Tool";
 import Execution from "./models/Execution";
@@ -3140,4 +3141,15 @@ startWorker().catch(
 
     process.exit(1);
   }
-);
+);const healthServer = createServer((_req, res) => {
+  res.writeHead(200, {
+    "Content-Type": "text/plain",
+  });
+  res.end("AgentForge worker is healthy");
+});
+
+const port = Number(process.env.PORT) || 10000;
+
+healthServer.listen(port, "0.0.0.0", () => {
+  console.log(`Worker health server listening on port ${port}`);
+});
